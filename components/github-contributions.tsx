@@ -28,21 +28,6 @@ function getLevelClass(count: number): string {
   return "bg-foreground/90";
 }
 
-const MONTH_LABELS = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
-
 export function GitHubContributions() {
   const { data, isLoading } = useSWR<ContributionData>(
     "/api/github/contributions",
@@ -82,43 +67,6 @@ export function GitHubContributions() {
         </div>
       ) : data?.weeks ? (
         <div className="overflow-x-auto">
-          {/* Month labels */}
-          <div className="mb-1.5 hidden sm:flex">
-            <div className="w-[30px] shrink-0" />
-            <div className="flex flex-1">
-              {(() => {
-                const labels: { label: string; col: number }[] = [];
-                let lastMonth = -1;
-                data.weeks.forEach((week, i) => {
-                  if (week.contributionDays.length > 0) {
-                    const month = new Date(
-                      week.contributionDays[0].date
-                    ).getMonth();
-                    if (month !== lastMonth) {
-                      labels.push({ label: MONTH_LABELS[month], col: i });
-                      lastMonth = month;
-                    }
-                  }
-                });
-                return labels.map((l, i) => {
-                  const nextCol = labels[i + 1]?.col ?? data.weeks.length;
-                  const span = nextCol - l.col;
-                  return (
-                    <span
-                      key={`${l.label}-${l.col}`}
-                      className="text-xs text-foreground/40"
-                      style={{
-                        width: `${(span / data.weeks.length) * 100}%`,
-                      }}
-                    >
-                      {l.label}
-                    </span>
-                  );
-                });
-              })()}
-            </div>
-          </div>
-
           {/* Grid */}
           <div className="flex gap-[3px]">
             {/* Day labels */}
