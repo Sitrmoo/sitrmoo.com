@@ -4,7 +4,7 @@ import { ScrollReveal } from "@/components/scroll-reveal";
 
 export function AboutHero() {
   return (
-    <section className="flex min-h-[80vh] flex-col items-center justify-center px-6 pt-24">
+    <section className="flex min-h-[88vh] flex-col items-center justify-center px-6 pt-24">
       <div className="mx-auto w-full max-w-5xl text-center">
         <ScrollReveal direction="up" delay={0}>
           <p className="mb-6 text-sm font-medium uppercase tracking-[0.4em] text-foreground/40">

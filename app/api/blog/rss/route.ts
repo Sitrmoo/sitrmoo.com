@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 interface RssItem {
   title: string;
+  description: string;
   link: string;
   pubDate: string;
 }
@@ -73,6 +74,7 @@ function parseRssItems(xml: string): RssItem[] {
   for (const match of xml.matchAll(itemRegex)) {
     const itemXml = match[1];
     const title = extractTag(itemXml, "title");
+    const description = extractTag(itemXml, "description");
     const link = extractTag(itemXml, "link");
     const pubDate =
       extractTag(itemXml, "pubDate") ||
@@ -81,7 +83,7 @@ function parseRssItems(xml: string): RssItem[] {
 
     if (!title || !link) continue;
 
-    items.push({ title, link, pubDate });
+    items.push({ title, description, link, pubDate });
   }
 
   return items;

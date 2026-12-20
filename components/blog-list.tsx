@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 
 interface RssItem {
   title: string;
+  description: string;
   link: string;
   pubDate: string;
 }
@@ -67,6 +68,11 @@ export function BlogList() {
             <h3 className="flex items-center text-base font-semibold text-foreground">
               <span className="truncate">{item.title}</span>
             </h3>
+            {item.description && (
+              <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-foreground/50">
+                {item.description}
+              </p>
+            )}
           </div>
           <time className="shrink-0 pt-0.5 text-sm tabular-nums text-foreground/35">
             {formatDate(item.pubDate)}
