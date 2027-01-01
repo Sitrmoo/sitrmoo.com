@@ -40,7 +40,7 @@ export function HomeHero() {
           {/* 文字 */}
           <div className="max-w-md space-y-5 text-center md:text-left">
             <p className="leading-relaxed text-foreground/85 sm:text-lg">
-              正如标题，可以叫我流月，或是 Sitrmoo。
+              正如标题，可以叫我流月，或是 Cyrus。
             </p>
 
             <p className="leading-relaxed text-foreground/85 sm:text-lg">
@@ -51,16 +51,7 @@ export function HomeHero() {
               >
                 博客
               </a>{" "}
-              文章或我的{" "}
-              <a
-                href="https://x.com/sitrmoo"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-              >
-                X
-              </a>{" "}
-              Post。
+              文章。
             </p>
           </div>
 
